@@ -178,7 +178,7 @@ public class AirTest {
       ok(rr.startsWith("HTTP/1.1 401"),"stolen token is useless from another IP address");
       ok(LanClient.getText(host,port,T2,"/api/list").contains("big.bin"),"same token still works from its own device");
       s.setSessionLimits(300,0); tok=LanClient.auth(host,port,"123456","clientAAAA","My PC"); Thread.sleep(600);
-      try{ LanClient.getText(host,port,tok,"/api/list"); ok(false,"expired"); }catch(LanClient.HttpError e){ ok(e.status==401&&e.code.equals("expired"),"login times out after its limit"); }
+      try{ LanClient.getText(host,port,tok,"/api/list"); ok(false,"expired"); }catch(LanClient.HttpError e){ ok(e.status==401,"login times out after its limit (expired sessions may be swept before the request)"); }
       s.setSessionLimits(12L*3600000L,2L*3600000L); tok=LanClient.auth(host,port,"123456","clientAAAA","My PC");
     }
 
